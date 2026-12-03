@@ -606,3 +606,25 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .spin{width:36px;height:36px;border-radius:50%;border:3px solid #E9EEF5;border-top-color:#F5B400;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}.navprog.run{transition:none}}
+
+/* Page entrance. No fill-mode, so no transform is left on the wrapper afterwards (keeps sticky/fixed children working). */
+.pgin{animation:pgin .42s cubic-bezier(.22,.7,.25,1)}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pgin{animation:none}}
+
+/* Home: services cards */
+.hsv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.hsv{position:relative;display:flex;flex-direction:column;padding:28px 26px 24px;background:#fff;border:1px solid #E3E8F0;border-radius:18px;overflow:hidden;color:inherit;box-shadow:0 1px 2px rgba(15,27,51,.04);transition:transform .3s cubic-bezier(.22,.7,.25,1),box-shadow .3s,border-color .3s}
+.hsv::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#F5B400;transform:scaleX(.18);transform-origin:left;transition:transform .4s cubic-bezier(.22,.7,.25,1)}
+.hsv:hover,.hsv:focus-visible{transform:translateY(-6px);border-color:#D5DCE8;box-shadow:0 18px 40px -16px rgba(15,27,51,.28)}
+.hsv:hover::before,.hsv:focus-visible::before{transform:scaleX(1)}
+.hsv-num{position:absolute;top:20px;right:24px;font-family:var(--font-poppins),sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;color:#C3CBDA}
+.hsv-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:#0F1B33;margin-bottom:22px;transition:background .3s,transform .3s}
+.hsv-ico svg{stroke:#F5B400}.hsv-ico svg circle[fill]{fill:#F5B400}
+.hsv:hover .hsv-ico{background:#16294D;transform:scale(1.06)}
+.hsv h3{font-size:20px;font-weight:600;letter-spacing:-.2px}
+.hsv p{margin-top:10px;color:#5B6676;font-size:15px;line-height:1.6;flex:1}
+.hsv-go{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-top:22px;border-radius:50%;border:1.5px solid #D5DCE8;color:#0F1B33;transition:background .3s,border-color .3s,transform .3s}
+.hsv:hover .hsv-go,.hsv:focus-visible .hsv-go{background:#F5B400;border-color:#F5B400;transform:translateX(4px)}
+.hsv:focus-visible{outline:2px solid #0F1B33;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.hsv,.hsv::before,.hsv-ico,.hsv-go{transition:none}.hsv:hover{transform:none}}

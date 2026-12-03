@@ -6,6 +6,7 @@ import SolArt from "@/components/SolArt";
 import { isLocale, t } from "@/lib/i18n";
 import { list, q, type Project } from "@/lib/strapi";
 import { pageMeta } from "@/lib/seo";
+import Img from "@/components/Img";
 
 export const revalidate = 60; // cached for 60s, so pages can be prefetched and open instantly
 
@@ -58,7 +59,7 @@ export default async function Services({ params }: { params: Promise<{ locale: s
                   {g.items.map((p) => (
                     <article className="card" key={p.documentId}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {p.cover && <img className="cardimg pjimg" src={p.cover.url} alt={p.cover.alternativeText || p.title} loading="lazy" />}
+                      {p.cover && <Img className="cardimg pjimg" src={p.cover.url} alt={p.cover.alternativeText || p.title} widths={[384, 640, 1080]} sizes="(max-width:720px) 100vw, 380px" />}
                       <div className="cardb">
                         <p className="meta">{[d.projects[(p.type ?? "network") as "app" | "web" | "network"], p.year].filter(Boolean).join(" · ")}</p>
                         <h3 style={{ marginTop: 6 }}>{p.title}</h3>

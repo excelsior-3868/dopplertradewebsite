@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Img from "@/components/Img";
 
 export type Slide = { url: string; alt: string };
 
@@ -75,8 +76,7 @@ export default function HeroCarousel({ slides, labels }: { slides: Slide[]; labe
       <div className="hc-stage" aria-live={playing && !hover && !focus ? "off" : "polite"}>
         {slides.map((s, k) => (
           <div key={s.url} className={`hc-slide${k === i ? " on" : ""}`} role="group" aria-roledescription="slide" aria-label={`${labels.slide} ${k + 1} / ${n}`} aria-hidden={k !== i}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.url} alt={s.alt} loading="eager" decoding="async" fetchPriority={k === 0 ? "high" : "auto"} />
+            <Img src={s.url} alt={s.alt} widths={[640, 1080, 1920]} sizes="100vw" priority={k === 0} />
           </div>
         ))}
       </div>

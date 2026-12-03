@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import type { Product } from "@/lib/strapi";
+import Img from "@/components/Img";
 
 const PREFER = ["Range", "Throughput", "Antenna gain", "Gain", "Band", "Frequency", "Ports", "Speed", "PON ports", "Power out", "Output"];
 
@@ -22,9 +23,9 @@ export default function ProductCard({ locale, p }: { locale: Locale; p: Product 
         {img ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="pc-bg" src={img.url} alt="" loading="lazy" />
+            <Img className="pc-bg" src={img.url} widths={[128]} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="pc-img" src={img.url} alt="" loading="lazy" />
+            <Img className="pc-img" src={img.url} widths={[384, 640]} sizes="(max-width:720px) 90vw, 320px" />
           </>
         ) : (
           <span className="pc-none">{d.products.title}</span>

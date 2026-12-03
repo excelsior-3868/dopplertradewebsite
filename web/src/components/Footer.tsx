@@ -5,6 +5,7 @@ import type { SiteSetting } from "@/lib/strapi";
 import { phones, src, digits, waHref } from "@/lib/util";
 import { WhatsAppIcon } from "./Icons";
 import Rings from "./Rings";
+import Img from "@/components/Img";
 
 const si = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -19,7 +20,7 @@ export default function Footer({ locale, s, categories, services }: { locale: Lo
           <div className="f-grid">
             <div className="f-brand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <Link className="logo" href={l("")} style={{ color: "#fff" }}><img className="markimg" src={src(s.logo)} alt="" width={40} height={40} />{d.siteName}</Link>
+              <Link className="logo" href={l("")} style={{ color: "#fff" }}><Img className="markimg" src={src(s.logo)} widths={[128]} width={40} height={40} />{d.siteName}</Link>
               <p className="f-legal">{s.legalName}</p>
               <p className="f-blurb">{d.footer.blurb}</p>
               <div className="f-social">

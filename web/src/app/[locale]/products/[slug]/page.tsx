@@ -8,6 +8,7 @@ import { isLocale, t, type Locale } from "@/lib/i18n";
 import { getSettings, list, q, type Product } from "@/lib/strapi";
 import { pageMeta } from "@/lib/seo";
 import { waHref } from "@/lib/util";
+import Img from "@/components/Img";
 
 export const revalidate = 60;
 export function generateStaticParams() { return []; } // render on first request, then cache
@@ -43,12 +44,12 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         <div className="wrap two">
           <div style={{ flex: "1 1 460px", minWidth: 0 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {imgs[0] && <img className="photo" src={imgs[0].url} alt={imgs[0].alternativeText || p.name} style={{ maxHeight: 460, objectFit: "contain", background: "#fff", border: "1px solid #E5E9F0" }} />}
+            {imgs[0] && <Img className="photo" src={imgs[0].url} alt={imgs[0].alternativeText || p.name} widths={[640, 1080, 1920]} sizes="(max-width:900px) 100vw, 560px" priority style={{ maxHeight: 460, objectFit: "contain", background: "#fff", border: "1px solid #E5E9F0" }} />}
             {imgs.length > 1 && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 12, marginTop: 12 }}>
                 {imgs.slice(1, 5).map((im) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={im.url} className="photo" src={im.url} alt={im.alternativeText || p.name} style={{ height: 84 }} loading="lazy" />
+                  <Img key={im.url} className="photo" src={im.url} alt={im.alternativeText || p.name} widths={[256]} style={{ height: 84 }} />
                 ))}
               </div>
             )}

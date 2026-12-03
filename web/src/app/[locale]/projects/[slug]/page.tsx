@@ -5,6 +5,7 @@ import Banner from "@/components/Banner";
 import { isLocale, t, type Locale } from "@/lib/i18n";
 import { list, q, type Project } from "@/lib/strapi";
 import { pageMeta } from "@/lib/seo";
+import Img from "@/components/Img";
 
 export const revalidate = 60;
 export function generateStaticParams() { return []; } // render on first request, then cache
@@ -34,7 +35,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       <Banner visible locale={locale} title={p.title} trail={[{ label: d.projects.title, href: `/${locale}/services#projects` }, { label: p.title }]} />
       {p.cover && (
         <section className="sec" style={{ paddingBottom: 40 }}>
-          <div className="wrap">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="photo" src={p.cover.url} alt={p.cover.alternativeText || p.title} style={{ height: "min(440px,60vw)" }} /></div>
+          <div className="wrap"><Img className="photo" src={p.cover.url} alt={p.cover.alternativeText || p.title} widths={[1080, 1920]} sizes="(max-width:1200px) 100vw, 1136px" priority style={{ height: "min(440px,60vw)" }} /></div>
         </section>
       )}
       <section className="sec" style={{ paddingTop: 24 }}>
@@ -63,7 +64,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
           <div className="wrap"><div className="sh" style={{ marginBottom: 32 }}><h2>{d.projects.screens}</h2><div className="bar" /></div>
             <div className="grid4">{p.gallery.map((g) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={g.url} className="photo" src={g.url} alt={g.alternativeText || p.title} style={{ height: 260 }} loading="lazy" />
+              <Img key={g.url} className="photo" src={g.url} alt={g.alternativeText || p.title} widths={[384, 640, 1080]} sizes="(max-width:720px) 100vw, 380px" style={{ height: 260 }} />
             ))}</div>
           </div>
         </section>

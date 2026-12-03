@@ -6,6 +6,7 @@ import { isLocale, t } from "@/lib/i18n";
 import { getSettings } from "@/lib/strapi";
 import { pageMeta } from "@/lib/seo";
 import { src } from "@/lib/util";
+import Img from "@/components/Img";
 
 export const revalidate = 60; // cached for 60s, so pages can be prefetched and open instantly
 
@@ -32,7 +33,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </section>
       <section className="sec svgrid-sec abtsec"><div className="wrap two abtpanel">
-        <div style={{ flex: "1 1 420px", minWidth: 0 }}>{/* eslint-disable-next-line @next/next/no-img-element */}{s.aboutImage && <img className="photo" src={s.aboutImage.url} alt={s.aboutImage.alternativeText || ""} style={{ height: 420 }} />}</div>
+        <div style={{ flex: "1 1 420px", minWidth: 0 }}>{s.aboutImage && <Img className="photo" src={s.aboutImage.url} alt={s.aboutImage.alternativeText || ""} widths={[640, 1080, 1920]} sizes="(max-width:900px) 100vw, 560px" priority style={{ height: 420 }} />}</div>
         <div style={{ flex: "1 1 440px", minWidth: 0 }}>
           <h2 style={{ fontSize: 32 }}>{d.about.story}</h2>
           <div style={{ width: 56, height: 4, background: "#F5B400", borderRadius: 2, margin: "16px 0 20px" }} />
@@ -46,7 +47,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         </div>
       </div></section>
       <section className="sec alt"><div className="wrap two" style={{ alignItems: "center" }}>
-        <div style={{ flex: "0 0 200px" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={src(s.logo)} alt="Doppler Trade logo" width={200} height={200} style={{ display: "block", width: 200, height: 200, borderRadius: "50%", objectFit: "cover", background: "#fff" }} /></div>
+        <div style={{ flex: "0 0 200px" }}><Img src={src(s.logo)} alt="Doppler Trade logo" widths={[256]} width={200} height={200} style={{ display: "block", width: 200, height: 200, borderRadius: "50%", objectFit: "cover", background: "#fff" }} /></div>
         <div style={{ flex: "1 1 420px" }}><h2 style={{ fontSize: 28 }}>{d.about.swirl}</h2><p className="muted" style={{ marginTop: 12 }}>{d.about.swirlText}</p></div>
       </div></section>
       <CtaBand locale={locale} s={s} title={d.about.talk} lead={d.about.reply} />

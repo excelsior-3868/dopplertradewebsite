@@ -10,6 +10,7 @@ import { isLocale, t } from "@/lib/i18n";
 import { getSettings, list, q, type Brand, type GalleryItem, type Product, type Project, type Service, type Testimonial } from "@/lib/strapi";
 import { pageMeta } from "@/lib/seo";
 import { phones, SITE_URL } from "@/lib/util";
+import Img from "@/components/Img";
 
 export const revalidate = 60; // cached for 60s, so pages can be prefetched and open instantly
 
@@ -99,7 +100,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="wrap two" style={{ alignItems: "center" }}>
           <div style={{ flex: "1 1 420px", minWidth: 0 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {s.aboutImage && <img className="photo about-ph" src={s.aboutImage.url} alt={s.aboutImage.alternativeText || ""} style={{ height: 460 }} loading="lazy" />}
+            {s.aboutImage && <Img className="photo about-ph" src={s.aboutImage.url} alt={s.aboutImage.alternativeText || ""} widths={[640, 1080, 1920]} sizes="(max-width:900px) 100vw, 560px" style={{ height: 460 }} />}
           </div>
           <div style={{ flex: "1 1 460px", minWidth: 0 }}>
             <h2 style={{ fontSize: "clamp(26px,3.2vw,36px)", letterSpacing: "-.5px" }}>{s.aboutTitle}</h2>
@@ -118,9 +119,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="sec alt">
         <div className="wrap">
           <div className="sh sh-row"><div><h2>{d.servicesTitle}</h2><div className="bar" /><p>{d.servicesLead}</p></div><Link className="more" href={l("/services")}>{d.home.allServices}</Link></div>
-          <div className="grid4">
-            {services.items.map((sv) => (
-              <div className="card" key={sv.documentId}><div className="cardb"><div className="ico"><Icon name={sv.icon ?? "code"} /></div><h3>{sv.title}</h3><p className="meta">{sv.summary}</p></div></div>
+          <div className="hsv-grid">
+            {services.items.map((sv, i) => (
+              <Link className="hsv" href={l("/services")} key={sv.documentId}>
+                <span className="hsv-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span className="hsv-ico"><Icon name={sv.icon ?? "code"} /></span>
+                <h3>{sv.title}</h3>
+                <p>{sv.summary}</p>
+                <span className="hsv-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+              </Link>
             ))}
           </div>
         </div>
@@ -143,7 +150,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {projects.items.slice(0, 3).map((p) => (
                 <article className="card" key={p.documentId}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {p.cover && <img className="cardimg" style={{ height: 220 }} src={p.cover.url} alt={p.cover.alternativeText || p.title} loading="lazy" />}
+                  {p.cover && <Img className="cardimg" style={{ height: 220 }} src={p.cover.url} alt={p.cover.alternativeText || p.title} widths={[384, 640, 1080]} sizes="(max-width:720px) 100vw, 380px" />}
                   <div className="cardb"><p className="meta">{p.summary}</p><h3 style={{ marginTop: 6 }}>{p.title}</h3><Link className="more" href={l(`/projects/${p.slug}`)}>{d.viewCase}</Link></div>
                 </article>
               ))}

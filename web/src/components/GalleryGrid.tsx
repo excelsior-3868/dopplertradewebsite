@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
+import Img from "@/components/Img";
 
 export type Photo = { url: string; alt: string; caption?: string | null };
 
@@ -32,14 +33,14 @@ export default function GalleryGrid({ locale, photos }: { locale: Locale; photos
         {photos.map((p, i) => (
           <button key={i} className="gimg" onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }} aria-label={p.caption || p.alt}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="photo" src={p.url} alt={p.alt} loading="lazy" style={{ height: 260 }} />
+            <Img className="photo" src={p.url} alt={p.alt} widths={[384, 640, 1080]} sizes="(max-width:720px) 100vw, 400px" style={{ height: 260 }} />
           </button>
         ))}
       </div>
       {open !== null && (
         <div className="lb" role="dialog" aria-modal="true" aria-label={photos[open].caption || photos[open].alt}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photos[open].url} alt={photos[open].alt} />
+          <Img src={photos[open].url} alt={photos[open].alt} widths={[1080, 1920]} sizes="100vw" priority />
           {photos[open].caption && <p style={{ color: "#fff" }}>{photos[open].caption}</p>}
           <div className="row2">
             <button className="btnw" onClick={() => step(-1)}>{d.prev}</button>

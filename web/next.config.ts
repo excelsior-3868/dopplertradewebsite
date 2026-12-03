@@ -5,6 +5,8 @@ const CMS = process.env.CMS_URL || "http://cms:1337";
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Uploads are big PNGs. Serve resized WebP copies instead; the optimizer caches them for a year.
+  images: { formats: ["image/webp"], minimumCacheTTL: 31536000, qualities: [75] },
   // Keep visited pages in the browser's router cache so going back to one is instant
   // instead of waiting on the server again. (Strapi data is cached server-side for 60s as well.)
   experimental: { staleTimes: { dynamic: 300, static: 300 } },
