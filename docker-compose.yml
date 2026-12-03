@@ -1,0 +1,68 @@
+name: dopplertrade
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: strapi
+      POSTGRES_USER: strapi
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strapi -d strapi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  cms:
+    build: ./cms
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      PROXY: "true"
+      PUBLIC_URL: ${CMS_PUBLIC_URL}
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: strapi
+      DATABASE_PASSWORD: ${DB_PASSWORD}
+      APP_KEYS: ${APP_KEYS}
+      API_TOKEN_SALT: ${API_TOKEN_SALT}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT}
+      JWT_SECRET: ${JWT_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      WHATSAPP_ALERT_PHONE: ${WHATSAPP_ALERT_PHONE:-}
+      CALLMEBOT_APIKEY: ${CALLMEBOT_APIKEY:-}
+    volumes:
+      - uploads:/app/public/uploads
+    ports:
+      - "127.0.0.1:1338:1337"
+
+  web:
+    build:
+      context: ./web
+      args:
+        CMS_URL: http://cms:1337
+        SITE_URL: ${SITE_URL}
+    restart: unless-stopped
+    depends_on:
+      - cms
+    environment:
+      CMS_URL: http://cms:1337
+      SITE_URL: ${SITE_URL}
+    ports:
+      - "127.0.0.1:3100:3000"
+
+volumes:
+  dbdata:
+  uploads:
